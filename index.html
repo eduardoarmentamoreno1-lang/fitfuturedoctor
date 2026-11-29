@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FitFuture Doctor — Prototipo</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#07080A;font-family:Manrope,system-ui,sans-serif;color:#fff;
+body{background:#07080A;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#fff;
  display:flex;justify-content:center;min-height:100vh}
 .phone{width:100%;max-width:430px;background:#0A0A0A;min-height:100vh;position:relative;
  padding-bottom:92px;overflow:hidden}
@@ -19,22 +19,22 @@ header{background:#0A0A0A;padding:20px 20px 0;position:sticky;top:0;z-index:20}
 .sem{display:flex;gap:7px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .sem::-webkit-scrollbar{display:none}
 .sem button{flex:0 0 auto;background:#14171C;border:1px solid #20242B;color:#8B949E;
- font:700 12px Manrope;padding:7px 15px;border-radius:40px;cursor:pointer}
+ font:700 12px "Plus Jakarta Sans",system-ui;padding:7px 15px;border-radius:40px;cursor:pointer}
 .sem button.on{background:#0047A0;border-color:#0047A0;color:#fff}
 .dias{display:flex;gap:7px;margin:11px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}
 .dias::-webkit-scrollbar{display:none}
 .dias button{flex:0 0 auto;background:transparent;border:none;color:#5B636D;
- font:800 15px Manrope;padding:5px 2px;margin-right:12px;cursor:pointer;position:relative;letter-spacing:-.2px}
+ font:800 15px "Plus Jakarta Sans",system-ui;padding:5px 2px;margin-right:12px;cursor:pointer;position:relative;letter-spacing:-.2px}
 .dias button.on{color:#fff}
 .dias button.on:after{content:"";position:absolute;left:0;right:12px;bottom:-5px;height:2px;background:#5E9BEE;border-radius:2px}
-.dias b{display:block;font:700 9px Manrope;letter-spacing:2px;color:#39414A;margin-bottom:2px}
+.dias b{display:block;font:700 9px "Plus Jakarta Sans",system-ui;letter-spacing:2px;color:#39414A;margin-bottom:2px}
 .dias button.on b{color:#5E9BEE}
 
 /* ---------- barra de avance ---------- */
 .prog{height:3px;background:#181C22;margin:0 20px;border-radius:3px;overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,#0047A0,#5E9BEE);
  border-radius:3px;transition:width .35s ease}
-.progtxt{display:flex;justify-content:space-between;font:700 10px Manrope;letter-spacing:1.4px;
+.progtxt{display:flex;justify-content:space-between;font:700 10px "Plus Jakarta Sans",system-ui;letter-spacing:1.4px;
  color:#5B636D;text-transform:uppercase;padding:9px 20px 0}
 .progtxt em{font-style:normal;color:#5E9BEE}
 
@@ -44,11 +44,11 @@ main{padding:16px 20px 0;display:flex;flex-direction:column;gap:12px}
 .ej.listo{border-color:#1E4D2E;background:#0D1410}
 .top{display:flex;align-items:flex-start;gap:13px;padding:15px 16px;cursor:pointer}
 .n{flex:0 0 27px;height:27px;border-radius:9px;background:#181D24;color:#6E7682;
- font:800 12px Manrope;display:flex;align-items:center;justify-content:center;margin-top:1px}
+ font:800 12px "Plus Jakarta Sans",system-ui;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .ej.listo .n{background:#1B5E2A;color:#fff}
 .tt{flex:1;min-width:0}
-.tt h3{font:800 15.5px Manrope;letter-spacing:-.3px;line-height:1.25}
-.meta{font:600 11.5px Manrope;color:#6E7682;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.tt h3{font:800 15.5px "Plus Jakarta Sans",system-ui;letter-spacing:-.3px;line-height:1.25}
+.meta{font:600 11.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px}
 .meta b{color:#5E9BEE;font-weight:700}
 .chev{flex:0 0 auto;color:#434B55;font-size:13px;margin-top:5px;transition:transform .2s}
 .ej.open .chev{transform:rotate(90deg)}
@@ -59,39 +59,39 @@ main{padding:16px 20px 0;display:flex;flex-direction:column;gap:12px}
 .vid{margin-top:13px}
 .vid a{display:flex;align-items:center;gap:9px;background:#11192A;border:1px solid #1C3355;
  border-radius:11px;padding:11px 13px;text-decoration:none;color:#5E9BEE;
- font:800 12.5px Manrope;letter-spacing:-.1px}
-.vid i{font-style:normal;font-size:10px}
+ font:800 12.5px "Plus Jakarta Sans",system-ui;letter-spacing:-.1px}
+.vid svg{flex:0 0 auto;width:18px;height:18px;display:block}
 .vid a span{flex:1}
 .vid a em{font-style:normal;opacity:.6}
 .vid.falta{display:flex;align-items:center;gap:9px;background:#12161B;border:1px dashed #242A33;
- border-radius:11px;padding:11px 13px;color:#4A525C;font:700 12.5px Manrope}
+ border-radius:11px;padding:11px 13px;color:#4A525C;font:700 12.5px "Plus Jakarta Sans",system-ui}
 
 .prev{background:#12161B;border-radius:11px;padding:10px 13px;margin-top:13px;
- font:600 11.5px Manrope;color:#8B949E;display:flex;align-items:center;gap:8px}
+ font:600 11.5px "Plus Jakarta Sans",system-ui;color:#8B949E;display:flex;align-items:center;gap:8px}
 .prev b{color:#fff;font-weight:800}
 .prev.none{color:#5B636D}
 
 .campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:11px}
-.campo label{display:block;font:800 9px Manrope;letter-spacing:1.6px;color:#5B636D;
+.campo label{display:block;font:800 9px "Plus Jakarta Sans",system-ui;letter-spacing:1.6px;color:#5B636D;
  text-transform:uppercase;margin-bottom:5px}
 .campo input{width:100%;background:#161A20;border:1.5px solid #242A33;border-radius:11px;
- color:#fff;font:800 19px Manrope;padding:11px 10px;text-align:center;outline:none;
+ color:#fff;font:800 19px "Plus Jakarta Sans",system-ui;padding:11px 10px;text-align:center;outline:none;
  transition:border-color .15s,background .15s}
 .campo input:focus{border-color:#0047A0;background:#141A24}
 .campo input.ok{border-color:#2E7D43;background:#0F1A12;color:#7FD99A}
 .campo input.bajo{border-color:#A33A33;background:#1C1211;color:#FF8A80}
 
-.aviso{font:700 11.5px Manrope;margin-top:10px;display:none;align-items:center;gap:7px;line-height:1.4}
+.aviso{font:700 11.5px "Plus Jakarta Sans",system-ui;margin-top:10px;display:none;align-items:center;gap:7px;line-height:1.4}
 .aviso.on{display:flex}
 .aviso.v{color:#7FD99A}
 .aviso.r{color:#FF8A80}
 .aviso i{flex:0 0 auto;width:15px;height:15px;border-radius:50%;display:flex;
- align-items:center;justify-content:center;font:800 10px Manrope;font-style:normal}
+ align-items:center;justify-content:center;font:800 10px "Plus Jakarta Sans",system-ui;font-style:normal}
 .aviso.v i{background:#1B5E2A;color:#fff}
 .aviso.r i{background:#8B1E26;color:#fff}
 
 .acc{display:flex;gap:8px;margin-top:13px}
-.acc button{flex:1;border:none;border-radius:11px;font:800 12.5px Manrope;padding:12px;cursor:pointer}
+.acc button{flex:1;border:none;border-radius:11px;font:800 12.5px "Plus Jakarta Sans",system-ui;padding:12px;cursor:pointer}
 .guardar{background:#0047A0;color:#fff}
 .ej.listo .guardar{background:#1B5E2A}
 .timer{background:#161A20;color:#5E9BEE;border:1.5px solid #242A33!important}
@@ -101,15 +101,15 @@ main{padding:16px 20px 0;display:flex;flex-direction:column;gap:12px}
  display:none;align-items:center;gap:14px;z-index:40;max-width:430px;margin:0 auto}
 .crono.on{display:flex}
 .crono .t{font-family:Anton,sans-serif;font-size:31px;letter-spacing:1px;line-height:1}
-.crono .l{flex:1;font:700 11px Manrope;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
-.crono button{background:rgba(255,255,255,.18);border:none;color:#fff;font:800 11px Manrope;
+.crono .l{flex:1;font:700 11px "Plus Jakarta Sans",system-ui;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
+.crono button{background:rgba(255,255,255,.18);border:none;color:#fff;font:800 11px "Plus Jakarta Sans",system-ui;
  padding:9px 14px;border-radius:9px;cursor:pointer;letter-spacing:.5px}
 
 /* ---------- pie ---------- */
 .fin{margin:20px 20px 0;background:#101317;border:1px solid #1C2129;border-radius:16px;padding:17px}
-.fin h4{font:800 13px Manrope;letter-spacing:-.2px}
-.fin p{font:600 11.5px Manrope;color:#6E7682;line-height:1.5;margin-top:6px}
-.nota{margin:14px 20px 26px;font:600 10.5px Manrope;color:#39414A;line-height:1.5;text-align:center}
+.fin h4{font:800 13px "Plus Jakarta Sans",system-ui;letter-spacing:-.2px}
+.fin p{font:600 11.5px "Plus Jakarta Sans",system-ui;color:#6E7682;line-height:1.5;margin-top:6px}
+.nota{margin:14px 20px 26px;font:600 10.5px "Plus Jakarta Sans",system-ui;color:#39414A;line-height:1.5;text-align:center}
 </style>
 </head>
 <body>
@@ -178,6 +178,9 @@ const PLAN = {
     ["DB Flat Bench Press",2,10,15,2,"2-3 min",150]]}
 };
 const DIAS = Object.keys(PLAN);
+// SVG en vez de "▶": en iPhone/Android ese carácter se pinta como emoji
+const IC_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"/><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"/></svg>';
+const IC_PEND = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.2"/><path d="M8.5 7.2v5.6l4.3-2.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const ENDPOINT = "https://script.google.com/macros/s/AKfycby-SJGUeADgnK1q3pg9a4Ylty1IDk96cXseYe7lnL9OZxDRtuvYdIjXaw1KeVB_ozkX/exec";
 const TOKEN = new URLSearchParams(location.search).get("c") || "";
 const CLAVE = "ffd-" + TOKEN, COLA = "ffd-cola-" + TOKEN, TOKOK = "ffd-tokok-" + TOKEN;
@@ -331,10 +334,10 @@ function pinta(){
     if (url){
       const a = document.createElement("a");
       a.href = url; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = '<i>▶</i><span>Ver técnica</span><em>&rarr;</em>';
+      a.innerHTML = IC_PLAY + '<span>Ver técnica</span><em>&rarr;</em>';
       v.appendChild(a);
     } else {
-      v.innerHTML = '<i>▶</i><span>Video pendiente</span>';
+      v.innerHTML = IC_PEND + '<span>Video pendiente</span>';
     }
     body.appendChild(v);
 
