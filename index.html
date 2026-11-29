@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitFuture Doctor — Prototipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#07080A;font-family:Manrope,system-ui,sans-serif;color:#fff;
+ display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:430px;background:#0A0A0A;min-height:100vh;position:relative;
+ padding-bottom:92px;overflow:hidden}
+
+/* ---------- cabecera ---------- */
+header{background:#0A0A0A;padding:20px 20px 0;position:sticky;top:0;z-index:20}
+.mark{font-size:11px;font-weight:800;letter-spacing:4px;color:#fff;text-transform:uppercase}
+.mark span{color:#5E9BEE}
+.sem{display:flex;gap:7px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.sem::-webkit-scrollbar{display:none}
+.sem button{flex:0 0 auto;background:#14171C;border:1px solid #20242B;color:#8B949E;
+ font:700 12px Manrope;padding:7px 15px;border-radius:40px;cursor:pointer}
+.sem button.on{background:#0047A0;border-color:#0047A0;color:#fff}
+.dias{display:flex;gap:7px;margin:11px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}
+.dias::-webkit-scrollbar{display:none}
+.dias button{flex:0 0 auto;background:transparent;border:none;color:#5B636D;
+ font:800 15px Manrope;padding:5px 2px;margin-right:12px;cursor:pointer;position:relative;letter-spacing:-.2px}
+.dias button.on{color:#fff}
+.dias button.on:after{content:"";position:absolute;left:0;right:12px;bottom:-5px;height:2px;background:#5E9BEE;border-radius:2px}
+.dias b{display:block;font:700 9px Manrope;letter-spacing:2px;color:#39414A;margin-bottom:2px}
+.dias button.on b{color:#5E9BEE}
+
+/* ---------- barra de avance ---------- */
+.prog{height:3px;background:#181C22;margin:0 20px;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#0047A0,#5E9BEE);
+ border-radius:3px;transition:width .35s ease}
+.progtxt{display:flex;justify-content:space-between;font:700 10px Manrope;letter-spacing:1.4px;
+ color:#5B636D;text-transform:uppercase;padding:9px 20px 0}
+.progtxt em{font-style:normal;color:#5E9BEE}
+
+/* ---------- tarjetas ---------- */
+main{padding:16px 20px 0;display:flex;flex-direction:column;gap:12px}
+.ej{background:#101317;border:1px solid #1C2129;border-radius:16px;overflow:hidden;transition:border-color .2s}
+.ej.listo{border-color:#1E4D2E;background:#0D1410}
+.top{display:flex;align-items:flex-start;gap:13px;padding:15px 16px;cursor:pointer}
+.n{flex:0 0 27px;height:27px;border-radius:9px;background:#181D24;color:#6E7682;
+ font:800 12px Manrope;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ej.listo .n{background:#1B5E2A;color:#fff}
+.tt{flex:1;min-width:0}
+.tt h3{font:800 15.5px Manrope;letter-spacing:-.3px;line-height:1.25}
+.meta{font:600 11.5px Manrope;color:#6E7682;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.meta b{color:#5E9BEE;font-weight:700}
+.chev{flex:0 0 auto;color:#434B55;font-size:13px;margin-top:5px;transition:transform .2s}
+.ej.open .chev{transform:rotate(90deg)}
+
+.body{display:none;padding:0 16px 16px;border-top:1px solid #1A1F26}
+.ej.open .body{display:block}
+
+.vid{margin-top:13px}
+.vid a{display:flex;align-items:center;gap:9px;background:#11192A;border:1px solid #1C3355;
+ border-radius:11px;padding:11px 13px;text-decoration:none;color:#5E9BEE;
+ font:800 12.5px Manrope;letter-spacing:-.1px}
+.vid i{font-style:normal;font-size:10px}
+.vid a span{flex:1}
+.vid a em{font-style:normal;opacity:.6}
+.vid.falta{display:flex;align-items:center;gap:9px;background:#12161B;border:1px dashed #242A33;
+ border-radius:11px;padding:11px 13px;color:#4A525C;font:700 12.5px Manrope}
+
+.prev{background:#12161B;border-radius:11px;padding:10px 13px;margin-top:13px;
+ font:600 11.5px Manrope;color:#8B949E;display:flex;align-items:center;gap:8px}
+.prev b{color:#fff;font-weight:800}
+.prev.none{color:#5B636D}
+
+.campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:11px}
+.campo label{display:block;font:800 9px Manrope;letter-spacing:1.6px;color:#5B636D;
+ text-transform:uppercase;margin-bottom:5px}
+.campo input{width:100%;background:#161A20;border:1.5px solid #242A33;border-radius:11px;
+ color:#fff;font:800 19px Manrope;padding:11px 10px;text-align:center;outline:none;
+ transition:border-color .15s,background .15s}
+.campo input:focus{border-color:#0047A0;background:#141A24}
+.campo input.ok{border-color:#2E7D43;background:#0F1A12;color:#7FD99A}
+.campo input.bajo{border-color:#A33A33;background:#1C1211;color:#FF8A80}
+
+.aviso{font:700 11.5px Manrope;margin-top:10px;display:none;align-items:center;gap:7px;line-height:1.4}
+.aviso.on{display:flex}
+.aviso.v{color:#7FD99A}
+.aviso.r{color:#FF8A80}
+.aviso i{flex:0 0 auto;width:15px;height:15px;border-radius:50%;display:flex;
+ align-items:center;justify-content:center;font:800 10px Manrope;font-style:normal}
+.aviso.v i{background:#1B5E2A;color:#fff}
+.aviso.r i{background:#8B1E26;color:#fff}
+
+.acc{display:flex;gap:8px;margin-top:13px}
+.acc button{flex:1;border:none;border-radius:11px;font:800 12.5px Manrope;padding:12px;cursor:pointer}
+.guardar{background:#0047A0;color:#fff}
+.ej.listo .guardar{background:#1B5E2A}
+.timer{background:#161A20;color:#5E9BEE;border:1.5px solid #242A33!important}
+
+/* ---------- cronómetro ---------- */
+.crono{position:fixed;left:0;right:0;bottom:0;background:#0047A0;padding:15px 20px;
+ display:none;align-items:center;gap:14px;z-index:40;max-width:430px;margin:0 auto}
+.crono.on{display:flex}
+.crono .t{font-family:Anton,sans-serif;font-size:31px;letter-spacing:1px;line-height:1}
+.crono .l{flex:1;font:700 11px Manrope;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
+.crono button{background:rgba(255,255,255,.18);border:none;color:#fff;font:800 11px Manrope;
+ padding:9px 14px;border-radius:9px;cursor:pointer;letter-spacing:.5px}
+
+/* ---------- pie ---------- */
+.fin{margin:20px 20px 0;background:#101317;border:1px solid #1C2129;border-radius:16px;padding:17px}
+.fin h4{font:800 13px Manrope;letter-spacing:-.2px}
+.fin p{font:600 11.5px Manrope;color:#6E7682;line-height:1.5;margin-top:6px}
+.nota{margin:14px 20px 26px;font:600 10.5px Manrope;color:#39414A;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<header>
+  <div class="mark">FitFuture <span>Doctor</span></div>
+  <div class="sem" id="sem"></div>
+  <div class="dias" id="dias"></div>
+</header>
+
+<div class="prog"><i id="barra" style="width:0%"></i></div>
+<div class="progtxt"><span id="ptxt">0 de 0</span><span id="pres"></span></div>
+
+<main id="lista"></main>
+
+<div class="fin">
+  <h4>Al terminar</h4>
+  <p>Tus registros se guardan solos. El domingo llenas el check-in de la semana y tu coach lo revisa antes del lunes.</p>
+</div>
+
+<p class="nota">Se guarda en tu teléfono y se sube a tu coach cuando hay señal</p>
+
+<div class="crono" id="crono">
+  <div class="t" id="ct">0:00</div>
+  <div class="l" id="cl">Descanso</div>
+  <button id="csalta">Saltar</button>
+</div>
+</div>
+
+<script>
+// links reales de la Biblioteca; "" = todavía sin cargar
+const VID = {
+  "Lat Pulldown":"https://www.tiktok.com/@petermiljak/video/7193492868927950085",
+  "Face Pull":"https://www.tiktok.com/@emilioborn/video/7338467912648346926",
+  "DB Flat Bench Press":"https://www.tiktok.com/@petermiljak/video/7215379582285810950",
+  "Rope Triceps Extension":"https://www.tiktok.com/@crossforged8/video/7572752950683077902"
+};
+
+const PLAN = {
+  "Pierna": {dia:"Lun", ej:[
+    ["Barbell Glute Bridge",3,8,12,3,"2-3 min",150],
+    ["Goblet Squat",3,8,12,3,"2-3 min",150],
+    ["Lying Leg Curl",3,8,12,3,"1.5-2 min",105],
+    ["Leg Press Calf Raise",2,10,15,2,"1.5-2 min",105],
+    ["Cable Crunch",2,10,15,2,"1.5-2 min",105]]},
+  "Torso": {dia:"Mar", ej:[
+    ["Chest Supported DB Row",3,8,12,3,"2-3 min",150],
+    ["DB Flat Bench Press",3,8,12,3,"2-3 min",150],
+    ["DB Lateral Raise",4,10,15,2,"1.5-2 min",105],
+    ["Face Pull",2,10,15,2,"1.5-2 min",105],
+    ["Rope Triceps Extension",1,10,15,2,"1.5-2 min",105],
+    ["Cable Curl",1,10,15,2,"1.5-2 min",105]]},
+  "Jalón": {dia:"Mié", ej:[
+    ["DB RDL",3,8,12,3,"2-3 min",150],
+    ["Lat Pulldown",3,8,12,3,"2-3 min",150],
+    ["Chest Supported DB Row",3,10,15,2,"2-3 min",150],
+    ["Face Pull",2,10,15,2,"1.5-2 min",105],
+    ["Leg Press Calf Raise",2,10,15,2,"1.5-2 min",105],
+    ["Cable Crunch",2,10,15,2,"1.5-2 min",105]]},
+  "Empuje": {dia:"Vie", ej:[
+    ["Barbell Glute Bridge",3,8,12,3,"2-3 min",150],
+    ["Goblet Squat",3,8,12,3,"2-3 min",150],
+    ["Cable Glute Kickback",3,10,15,2,"1.5-2 min",105],
+    ["Leg Extension",2,10,15,2,"1.5-2 min",105],
+    ["DB Flat Bench Press",2,10,15,2,"2-3 min",150]]}
+};
+const DIAS = Object.keys(PLAN);
+const ENDPOINT = "https://script.google.com/macros/s/AKfycby-SJGUeADgnK1q3pg9a4Ylty1IDk96cXseYe7lnL9OZxDRtuvYdIjXaw1KeVB_ozkX/exec";
+const TOKEN = new URLSearchParams(location.search).get("c") || "";
+const CLAVE = "ffd-" + TOKEN, COLA = "ffd-cola-" + TOKEN, TOKOK = "ffd-tokok-" + TOKEN;
+
+let semana = 1, dia = DIAS[0], datos = {}, cola = {}, tInt = null, tSeg = 0;
+// null = sin confirmar (sin señal), true/false = respuesta del servidor
+let tokenOk = TOKEN ? null : false;
+try { if (TOKEN && localStorage.getItem(TOKOK) === "1") tokenOk = true; } catch(e){}
+
+try { datos = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e) { datos = {}; }
+try { cola = JSON.parse(localStorage.getItem(COLA) || "{}"); } catch(e) { cola = {}; }
+function guarda(){ try { localStorage.setItem(CLAVE, JSON.stringify(datos));
+  localStorage.setItem(COLA, JSON.stringify(cola)); } catch(e){} }
+// misma clave que la columna I de la Bitácora
+const k = (s,d,i) => s+"|"+d+" · "+PLAN[d].ej[i][0];
+
+async function sincroniza(reg) {
+  const r = await fetch(ENDPOINT, {
+    method: "POST",
+    // text/plain evita el preflight de CORS, que Apps Script no contesta
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(reg),
+    signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
+  });
+  return (await r.json()).ok === true;
+}
+
+let enviando = false, otraVez = false;
+async function vaciaCola(){
+  if (tokenOk === false) return;
+  if (enviando){ otraVez = true; return; }
+  enviando = true; otraVez = false;
+  try {
+    for (const c of Object.keys(cola)){
+      const reg = cola[c], txt = JSON.stringify(reg);
+      let ok = false;
+      try { ok = await sincroniza(reg); } catch(e) { break; }  // sin señal: se queda en la cola
+      // si la registró de nuevo mientras se enviaba, la versión nueva se queda en la cola
+      if (ok && cola[c] && JSON.stringify(cola[c]) === txt){
+        delete cola[c];
+        if (datos[c]) datos[c].sync = true;
+        guarda(); pinta();
+      }
+    }
+  } finally { enviando = false; }
+  if (otraVez) vaciaCola();  // algo se registró mientras se enviaba
+}
+
+async function traeServidor(){
+  if (!TOKEN) return;
+  try {
+    const r = await (await fetch(ENDPOINT + "?token=" + encodeURIComponent(TOKEN))).json();
+    if (!r.ok){ if (r.error === "token invalido"){ tokenOk = false; try { localStorage.removeItem(TOKOK); } catch(e){} pinta(); } return; }
+    tokenOk = true; try { localStorage.setItem(TOKOK, "1"); } catch(e){}
+    for (const c in r.datos){
+      if (cola[c]) continue;  // lo local pendiente es más nuevo
+      const v = r.datos[c];
+      datos[c] = { peso: String(v.peso), reps: String(v.reps), rir: String(v.rir), notas: v.notas || "", sync: true };
+    }
+    guarda(); pinta();
+  } catch(e) {}  // sin señal: seguimos con lo local
+}
+
+// RIR del bloque: semana 1 el alto, semanas 2-4 uno menos
+const rirSem = base => semana === 1 ? base : base - 1;
+
+function pintaSemanas(){
+  const c = document.getElementById("sem"); c.innerHTML = "";
+  for (let s = 1; s <= 4; s++){
+    const b = document.createElement("button");
+    b.textContent = "Semana " + s;
+    if (s === semana) b.className = "on";
+    b.onclick = () => { semana = s; pintaSemanas(); pinta(); };
+    c.appendChild(b);
+  }
+}
+
+function pintaDias(){
+  const c = document.getElementById("dias"); c.innerHTML = "";
+  DIAS.forEach(d => {
+    const b = document.createElement("button");
+    if (d === dia) b.className = "on";
+    const s = document.createElement("b"); s.textContent = PLAN[d].dia;
+    b.appendChild(s); b.appendChild(document.createTextNode(d));
+    b.onclick = () => { dia = d; pintaDias(); pinta(); };
+    c.appendChild(b);
+  });
+}
+
+function arranca(seg, nombre){
+  tSeg = seg;
+  document.getElementById("cl").textContent = "Descanso · " + nombre;
+  document.getElementById("crono").classList.add("on");
+  if (tInt) clearInterval(tInt);
+  const tic = () => {
+    const m = Math.floor(tSeg / 60), s = tSeg % 60;
+    document.getElementById("ct").textContent = m + ":" + String(s).padStart(2,"0");
+    if (tSeg <= 0){ clearInterval(tInt); tInt = null;
+      document.getElementById("cl").textContent = "Listo · siguiente serie"; return; }
+    tSeg--;
+  };
+  tic(); tInt = setInterval(tic, 1000);
+}
+document.getElementById("csalta").onclick = () => {
+  if (tInt) clearInterval(tInt); tInt = null;
+  document.getElementById("crono").classList.remove("on");
+};
+
+function pinta(){
+  const L = document.getElementById("lista"); L.innerHTML = "";
+  if (tokenOk === false){
+    const a = document.createElement("div"); a.className = "aviso r on";
+    a.innerHTML = '<i>!</i><span>' + (TOKEN ? "Tu link no es válido." : "Falta tu código en el link.") +
+      ' Pídele a tu coach tu link personal para poder registrar.</span>';
+    L.appendChild(a);
+  }
+  const ejs = PLAN[dia].ej;
+  let hechos = 0;
+
+  ejs.forEach((e, i) => {
+    const [nom, series, rmin, rmax, rirBase, desc, seg] = e;
+    const rir = rirSem(rirBase);
+    const d = datos[k(semana, dia, i)];
+    const prev = semana > 1 ? datos[k(semana - 1, dia, i)] : null;
+    if (d) hechos++;
+
+    const card = document.createElement("div");
+    card.className = "ej" + (d ? " listo" : "");
+
+    const top = document.createElement("div");
+    top.className = "top";
+    top.innerHTML = '<div class="n">' + (d ? "✓" : (i + 1)) + '</div>';
+
+    const tt = document.createElement("div"); tt.className = "tt";
+    const h3 = document.createElement("h3"); h3.textContent = nom; tt.appendChild(h3);
+    const meta = document.createElement("div"); meta.className = "meta";
+    meta.innerHTML = '<span><b>' + series + '</b> series</span><span><b>' + rmin + '-' + rmax +
+      '</b> reps</span><span>RIR <b>' + rir + '</b></span><span>' + desc + '</span>' +
+      (d ? '<span><b>' + (d.sync ? "sincronizado" : "guardado") + '</b></span>' : '');
+    tt.appendChild(meta); top.appendChild(tt);
+
+    const ch = document.createElement("div"); ch.className = "chev"; ch.textContent = "›";
+    top.appendChild(ch);
+    card.appendChild(top);
+
+    const body = document.createElement("div"); body.className = "body";
+
+    const url = VID[nom] || "";
+    const v = document.createElement("div");
+    v.className = "vid" + (url ? "" : " falta");
+    if (url){
+      const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<i>▶</i><span>Ver técnica</span><em>&rarr;</em>';
+      v.appendChild(a);
+    } else {
+      v.innerHTML = '<i>▶</i><span>Video pendiente</span>';
+    }
+    body.appendChild(v);
+
+    const p = document.createElement("div");
+    p.className = "prev" + (prev ? "" : " none");
+    p.innerHTML = prev
+      ? 'Semana ' + (semana - 1) + ': <b>' + prev.peso + ' kg</b> × <b>' + prev.reps + '</b> reps · RIR ' + prev.rir
+      : 'Primera vez que registras este ejercicio';
+    body.appendChild(p);
+
+    const campos = document.createElement("div"); campos.className = "campos";
+    const mk = (lab, key, ph) => {
+      const w = document.createElement("div"); w.className = "campo";
+      const l = document.createElement("label"); l.textContent = lab;
+      const inp = document.createElement("input");
+      inp.type = "number"; inp.inputMode = "decimal"; inp.placeholder = ph;
+      inp.dataset.key = key;
+      if (d) inp.value = d[key];
+      w.appendChild(l); w.appendChild(inp); campos.appendChild(w);
+      return inp;
+    };
+    const iPeso = mk("Peso kg", "peso", "—");
+    const iReps = mk("Reps", "reps", "—");
+    const iRir  = mk("RIR", "rir", "—");
+    body.appendChild(campos);
+
+    const av = document.createElement("div"); av.className = "aviso";
+    body.appendChild(av);
+
+    const evalua = () => {
+      const v = parseFloat(iReps.value);
+      iReps.classList.remove("ok", "bajo");
+      av.className = "aviso";
+      if (isNaN(v) || iReps.value === "") return;
+      if (v >= rmax){
+        iReps.classList.add("ok");
+        av.className = "aviso v on";
+        av.innerHTML = '<i>↑</i><span>Llegaste al tope. La próxima sesión sube el peso.</span>';
+      } else if (v < rmin){
+        iReps.classList.add("bajo");
+        av.className = "aviso r on";
+        av.innerHTML = '<i>!</i><span>No alcanzaste ' + rmin + '. El peso está muy alto, bájalo.</span>';
+      }
+    };
+    iReps.addEventListener("input", evalua);
+    evalua();
+
+    const acc = document.createElement("div"); acc.className = "acc";
+    const bg = document.createElement("button"); bg.className = "guardar";
+    bg.textContent = d ? "Registrado ✓" : "Registrar serie";
+    bg.onclick = () => {
+      if (tokenOk === false || iPeso.value === "" || iReps.value === "") return;
+      const c = k(semana, dia, i), notas = d ? d.notas || "" : "";
+      // 1) local y pintar, 2) cola, 3) intentar mandar
+      datos[c] = { peso: iPeso.value, reps: iReps.value, rir: String(iRir.value || rir), notas: notas, sync: false };
+      cola[c] = { token: TOKEN, semana: semana, dia: dia, ejercicio: nom,
+        peso: Number(iPeso.value), reps: Number(iReps.value), rir: Number(iRir.value || rir), notas: notas };
+      guarda(); arranca(seg, nom); pinta();
+      vaciaCola();
+    };
+    const bt = document.createElement("button"); bt.className = "timer";
+    bt.textContent = "Descanso";
+    bt.onclick = () => arranca(seg, nom);
+    acc.appendChild(bg); acc.appendChild(bt);
+    body.appendChild(acc);
+
+    card.appendChild(body);
+    top.onclick = () => { card.classList.toggle("open"); };
+    if (!d && i === hechos) card.classList.add("open");
+    L.appendChild(card);
+  });
+
+  const total = ejs.length;
+  document.getElementById("barra").style.width = (hechos / total * 100) + "%";
+  document.getElementById("ptxt").textContent = hechos + " de " + total + " ejercicios";
+  document.getElementById("pres").innerHTML = hechos === total
+    ? '<em>Sesión completa</em>' : "Semana " + semana;
+}
+
+pintaSemanas(); pintaDias(); pinta();
+window.addEventListener("online", vaciaCola);
+traeServidor().then(vaciaCola);
+</script>
+</body>
+</html>
